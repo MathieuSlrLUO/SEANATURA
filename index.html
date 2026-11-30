@@ -300,6 +300,22 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:.82rem;border-top:1px sol
 .status li{border:1px solid var(--line);border-radius:99px;padding:.35em .9em;font-size:.9rem;color:var(--foam);background:rgba(3,19,27,.5)}
 @media (prefers-reduced-motion:reduce){#vansvg .spot .halo{animation:none}}
 @media (hover:none){.spotlist{display:block}}
+
+.vstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:clamp(28px,5vh,44px)}
+.vstats div{border-top:2px solid var(--lagoon);padding-top:12px;display:grid;gap:4px}
+.vstats b{font-family:var(--f-display);font-size:clamp(1.4rem,2.6vw,2rem);color:var(--sand);line-height:1.1}
+.vstats span{color:var(--mute);font-size:.95rem}
+.escales-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.escales-nav .chip{min-width:44px;min-height:44px;font-size:1.1rem}
+.escales{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,31%);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.escale{scroll-snap-align:start;background:var(--plate);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.escale img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.escale .b{padding:16px 18px 20px;display:grid;gap:8px;align-content:start}
+.escale h3{font-size:1.2rem;color:var(--sand)}
+.escale p{color:var(--mute);font-size:.94rem}
+.escale a{font-family:var(--f-display);font-weight:600;font-size:.9rem;color:var(--lagoon);text-decoration:none}
+.escale a:hover{color:var(--sand)}
+@media (max-width:900px){.vstats{grid-template-columns:minmax(0,1fr)}.escales{grid-auto-columns:minmax(250px,80%)}}
 @media (max-width:900px){.intro,.story,.duo{grid-template-columns:minmax(0,1fr)}.doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.doors{grid-template-columns:minmax(0,1fr)}.nav .cta-mini{display:none}}
 </style>
@@ -310,6 +326,7 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:.82rem;border-top:1px sol
   <div class="wrap">
     <a class="brand" href="#top"><svg aria-hidden="true" width="34" height="34" viewBox="0 16 200 176"><path d="M44 132 C80 122 104 88 108 26 C116 66 136 104 172 132 Z" fill="#62d6c5"/><path d="M18 148 C38 138 56 138 74 148 C92 158 110 158 128 148 C146 138 164 138 182 148" fill="none" stroke="#ecdcc0" stroke-width="12" stroke-linecap="round"/><path d="M18 172 C38 162 56 162 74 172 C92 182 110 182 128 172 C146 162 164 162 182 172" fill="none" stroke="#62d6c5" stroke-width="12" stroke-linecap="round" opacity=".55"/></svg><span><span style="color:var(--sand)">SEA</span><span style="color:var(--lagoon)">NATURA</span></span></a>
     <nav aria-label="Sections">
+      <a href="#voyage">Le voyage</a>
       <a href="#ateliers">Ateliers</a>
       <a href="#methode">La méthode</a>
       <a href="#pour-qui">Pour qui</a>
@@ -332,7 +349,7 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:.82rem;border-top:1px sol
 <div class="hero">
   <div class="wrap">
     <div>
-      <p class="mono">Biologie marine · océanographie · 6 à 16 ans</p>
+      <p class="mono">Un an en mer · biologie marine · océanographie</p>
       <h1>Quand l'océan rencontre <em>l'école</em></h1>
       <p class="sub">Un laboratoire marin itinérant, animé par une biologiste marine et un océanographe, pour faire toucher la mer aux élèves, puis les y emmener !</p>
       <ul class="tags">
@@ -359,6 +376,71 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:.82rem;border-top:1px sol
       <div><b>6-16</b><span>ans, de la primaire au collège</span></div>
       <div><b>0</b><span>diaporama. On manipule au bout de dix minutes, toujours.</span></div>
     </div>
+  </div>
+</section>
+
+<section id="voyage">
+  <div class="wrap">
+    <div class="head">
+      <p class="mono">Le voyage</p>
+      <h2>Avant SEANATURA, il y a eu un an en mer</h2>
+      <p class="lede">Nous avons traversé l'Atlantique à la voile, de la Méditerranée aux Caraïbes, puis longé l'Amérique centrale et du Sud jusqu'au Pacifique. Plongées, bivouacs, comptages d'oiseaux, missions dans des centres de protection de la nature : chaque atelier est né quelque part sur cette route.</p>
+    </div>
+    <div class="vstats">
+      <div><b>≈ 2 000</b><span>milles à la voile pour traverser l'Atlantique</span></div>
+      <div><b>1 an</b><span>sur la route, à deux</span></div>
+      <div><b>Méditerranée → Pacifique</b><span>des Caraïbes aux Galápagos et au Pérou</span></div>
+    </div>
+    <div class="escales-nav">
+      <p class="mono">Les escales</p>
+      <div><button class="chip" type="button" id="escPrev" aria-label="Escale précédente">←</button> <button class="chip" type="button" id="escNext" aria-label="Escale suivante">→</button></div>
+    </div>
+    <div class="escales" id="escales" tabindex="0" aria-label="Les escales du voyage, à faire défiler">
+      <article class="escale">
+        <img src="img/voilier.jpg" alt="Alice et Mathieu, jumelles en main, sur le pont d'un voilier en pleine mer" loading="lazy">
+        <div class="b"><p class="meta">L'Atlantique, à la voile</p><h3>Deux mille milles de grand bleu</h3><p>Des semaines au large, jumelles en main : oiseaux marins, dauphins, et la houle qui ne s'arrête jamais. Une houle que Mathieu sait mesurer et modéliser, et qu'il veut faire tenir sur une table de classe.</p><a href="#ateliers">Atelier 2 · Le mini canal à houle</a></div>
+      </article>
+      <article class="escale">
+        <img src="img/desirade.jpg" alt="Vue aérienne d'un village côtier protégé par un récif corallien" loading="lazy" style="object-position:50% 40%">
+        <div class="b"><p class="meta">Caraïbes · La Désirade, Guadeloupe</p><h3>Un village derrière son récif</h3><p>Vu du ciel, la démonstration est parfaite : la houle déferle sur le récif, loin des maisons. Tant que le corail est vivant, la côte est protégée.</p><a href="#ateliers">Atelier 2 · Le mini canal à houle</a></div>
+      </article>
+      <article class="escale">
+        <img src="img/rb2.jpg" alt="Requin-baleine de profil sous la surface" loading="lazy">
+        <div class="b"><p class="meta">Basse-Californie, Mexique</p><h3>À deux mètres d'un requin-baleine</h3><p>Le plus grand poisson du monde, en face, bouche ouverte. Ses taches sont uniques : on apprend à reconnaître chaque individu, comme le font les chercheurs. Le soir, bivouac et pélicans.</p><a href="#ateliers">Atelier 3 · À qui sont ces motifs ?</a></div>
+      </article>
+      <article class="escale">
+        <img src="img/marteaux.jpg" alt="Banc de requins-marteaux en pleine eau" loading="lazy">
+        <div class="b"><p class="meta">Galápagos, Équateur</p><h3>Au-dessus d'un banc de requins-marteaux</h3><p>Des dizaines de requins sous nos palmes, des iguanes qui broutent sous la mer, des frégates et des fous à pieds bleus. En Équateur, nous avons aussi prêté main-forte à des centres de protection, dont un centre pour primates.</p><a href="#ateliers">Atelier 1 · Les super-sens du requin</a></div>
+      </article>
+      <article class="escale">
+        <img src="img/fous.jpg" alt="Colonie de fous à pieds bleus sur une falaise" loading="lazy">
+        <div class="b"><p class="meta">Pérou</p><h3>Des falaises couvertes d'oiseaux</h3><p>Colonies de fous à pieds bleus, otaries sur les rochers : une côte où la mer est si riche qu'elle nourrit des milliers d'oiseaux. Chaque bec raconte comment il pêche.</p><a href="#ateliers">Atelier 5 · À chaque bec son métier</a></div>
+      </article>
+    </div>
+    <h3 style="font-size:1.3rem;color:var(--sand);margin:clamp(36px,6vh,56px) 0 16px">L'album</h3>
+    <div class="strip">
+      <figure><img src="img/marteaux.jpg" alt="Banc de requins-marteaux"><figcaption>Requins-marteaux · Galápagos</figcaption></figure>
+      <figure><img src="img/rb2.jpg" alt="Requin-baleine de profil"><figcaption>Requin-baleine · Basse-Californie</figcaption></figure>
+      <figure><img src="img/manchot.jpg" alt="Manchot debout sur un rocher au bord de l'eau"><figcaption>Manchot · Galápagos</figcaption></figure>
+      <figure><img src="img/fregates.jpg" alt="Deux frégates en vol"><figcaption>Frégates en vol</figcaption></figure>
+      <figure><img src="img/pelican.jpg" alt="Pélican brun, tête jaune et bec orange"><figcaption>Pélican brun · Mexique</figcaption></figure>
+      <figure><img src="img/feu.jpg" alt="Feu de camp et repas au bivouac"><figcaption>Bivouac · Basse-Californie</figcaption></figure>
+    </div>
+    <div class="birds">
+      <figure><img src="img/fregate.jpg" alt="Portrait d'une frégate au bec crochu"><figcaption>Frégate · Galápagos</figcaption></figure>
+      <figure><img src="img/otarie.jpg" alt="Otarie dressée sur un rocher"><figcaption>Otarie · Pérou</figcaption></figure>
+      <figure><img src="img/fous.jpg" alt="Colonie de fous à pieds bleus sur une falaise"><figcaption>Fous à pieds bleus · Pérou</figcaption></figure>
+      <figure><img src="img/huitrier.jpg" alt="Huîtrier au bec rouge sur le sable"><figcaption>Huîtrier · Galápagos</figcaption></figure>
+      <figure><img src="img/requin2.jpg" alt="Requin longeant un récif rocheux au-dessus d'un banc de poissons"><figcaption>Requin au-dessus du récif</figcaption></figure>
+      <figure><img src="img/nourrice.jpg" alt="Requin posé sur un fond de sable clair, en eau peu profonde" style="object-position:50% 70%"><figcaption>Requin sur le sable</figcaption></figure>
+      <figure><img src="img/desirade.jpg" alt="Vue aérienne d'un village côtier protégé par un récif corallien" style="object-position:50% 40%"><figcaption>La Désirade · Guadeloupe</figcaption></figure>
+      <figure><img src="img/plongee.jpg" alt="Plongeur en scaphandre autonome au-dessus d'un tombant rocheux" style="object-position:50% 33%"><figcaption>Plongée · Galápagos</figcaption></figure>
+      <figure><img src="img/sortie.jpg" alt="Alice Beaujoin et un groupe d'élèves sur une plage couverte de laisse de mer"><figcaption>Sortie nature avec des élèves</figcaption></figure>
+      <figure><img src="img/dauphins.jpg" alt="Deux dauphins en surface"><figcaption>Dauphins en surface</figcaption></figure>
+      <figure><img src="img/dauphin.jpg" alt="Dauphin nageant sous la surface" style="object-position:50% 78%"><figcaption>Dauphin sous l'eau</figcaption></figure>
+      <figure><img src="img/fou.jpg" alt="Fou à pieds bleus posé sur un rocher" style="object-position:50% 40%"><figcaption>Fou à pieds bleus · Galápagos</figcaption></figure>
+    </div>
+    <div class="cta" style="margin-top:24px"><a class="btn" href="https://www.instagram.com/matali_adventures/">Suivre l'aventure sur Instagram</a></div>
   </div>
 </section>
 
@@ -643,7 +725,7 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:.82rem;border-top:1px sol
     </div>
     <div class="story">
       <blockquote>
-        <p>Nous avons traversé l'Atlantique à la voile, de la Méditerranée aux Caraïbes, puis longé le Pacifique de l'Amérique centrale au Pérou. Nous avons plongé avec les requins-marteaux des Galápagos, nagé à deux mètres d'un requin-baleine en Basse-Californie, observé les colonies de fous à pieds bleus du Pérou.</p>
+        <p>Une biologiste qui regarde le vivant, un océanographe qui regarde l'eau bouger. Pendant un an, nous avons observé les mêmes rivages avec deux paires d'yeux différentes, et c'est cette double lecture que nous voulons apporter en classe.</p>
         <p>Nous sommes revenus avec des images plein les disques durs et une conviction : ce que nous avons vu se montre mieux qu'il ne se raconte. Quand un élève nous demande « vous l'avez vu en vrai ? », la réponse est oui, et nous avons la photo.</p>
       </blockquote>
       <img src="img/voilier-dosados.jpg" alt="Mathieu Soulayrol et Alice Beaujoin, jumelles en main, assis dos à dos sur le pont d'un voilier en mer">
@@ -665,28 +747,6 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:.82rem;border-top:1px sol
           <ul class="marks"><li>Scaphandrier scientifique</li><li>Master de génie côtier</li><li>Lineup Ocean, CNRS</li></ul>
         </div>
       </article>
-    </div>
-    <div class="strip">
-      <figure><img src="img/marteaux.jpg" alt="Banc de requins-marteaux"><figcaption>Requins-marteaux · Galápagos</figcaption></figure>
-      <figure><img src="img/rb2.jpg" alt="Requin-baleine de profil"><figcaption>Requin-baleine · Basse-Californie</figcaption></figure>
-      <figure><img src="img/manchot.jpg" alt="Manchot debout sur un rocher au bord de l'eau"><figcaption>Manchot · Galápagos</figcaption></figure>
-      <figure><img src="img/fregates.jpg" alt="Deux frégates en vol"><figcaption>Frégates en vol</figcaption></figure>
-      <figure><img src="img/pelican.jpg" alt="Pélican brun, tête jaune et bec orange"><figcaption>Pélican brun · Mexique</figcaption></figure>
-      <figure><img src="img/feu.jpg" alt="Feu de camp et repas au bivouac"><figcaption>Bivouac · Basse-Californie</figcaption></figure>
-    </div>
-    <div class="birds">
-      <figure><img src="img/fregate.jpg" alt="Portrait d'une frégate au bec crochu"><figcaption>Frégate · Galápagos</figcaption></figure>
-      <figure><img src="img/otarie.jpg" alt="Otarie dressée sur un rocher"><figcaption>Otarie · Pérou</figcaption></figure>
-      <figure><img src="img/fous.jpg" alt="Colonie de fous à pieds bleus sur une falaise"><figcaption>Fous à pieds bleus · Pérou</figcaption></figure>
-      <figure><img src="img/huitrier.jpg" alt="Huîtrier au bec rouge sur le sable"><figcaption>Huîtrier · Galápagos</figcaption></figure>
-      <figure><img src="img/requin2.jpg" alt="Requin longeant un récif rocheux au-dessus d'un banc de poissons"><figcaption>Requin au-dessus du récif</figcaption></figure>
-      <figure><img src="img/nourrice.jpg" alt="Requin posé sur un fond de sable clair, en eau peu profonde" style="object-position:50% 70%"><figcaption>Requin sur le sable</figcaption></figure>
-      <figure><img src="img/desirade.jpg" alt="Vue aérienne d'un village côtier protégé par un récif corallien" style="object-position:50% 40%"><figcaption>La Désirade · Guadeloupe</figcaption></figure>
-      <figure><img src="img/plongee.jpg" alt="Plongeur en scaphandre autonome au-dessus d'un tombant rocheux" style="object-position:50% 33%"><figcaption>Plongée · Galápagos</figcaption></figure>
-      <figure><img src="img/sortie.jpg" alt="Alice Beaujoin et un groupe d'élèves sur une plage couverte de laisse de mer"><figcaption>Sortie nature avec des élèves</figcaption></figure>
-      <figure><img src="img/dauphins.jpg" alt="Deux dauphins en surface"><figcaption>Dauphins en surface</figcaption></figure>
-      <figure><img src="img/dauphin.jpg" alt="Dauphin nageant sous la surface" style="object-position:50% 78%"><figcaption>Dauphin sous l'eau</figcaption></figure>
-      <figure><img src="img/fou.jpg" alt="Fou à pieds bleus posé sur un rocher" style="object-position:50% 40%"><figcaption>Fou à pieds bleus · Galápagos</figcaption></figure>
     </div>
   </div>
 </section>
@@ -898,6 +958,15 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:.82rem;border-top:1px sol
     g.addEventListener('click',function(){ show(g); });
     g.addEventListener('keydown',function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); show(g); } });
   });
+})();
+</script>
+<script>
+(function(){
+  var box=document.getElementById('escales'); if(!box) return;
+  function step(d){ var c=box.querySelector('.escale'); var w=c?c.getBoundingClientRect().width+18:300; box.scrollBy({left:d*w,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }
+  document.getElementById('escPrev').addEventListener('click',function(){step(-1);});
+  document.getElementById('escNext').addEventListener('click',function(){step(1);});
+  box.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){e.preventDefault();step(1);} if(e.key==='ArrowLeft'){e.preventDefault();step(-1);} });
 })();
 </script>
 </body>
