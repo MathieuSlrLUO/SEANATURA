@@ -662,7 +662,7 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:.82rem;border-top:1px sol
       <blockquote>
         <p>Une biologiste qui regarde le vivant, un océanographe qui regarde l'eau bouger. Pendant un an de voyage, de l'Atlantique au Pacifique, nous avons observé les mêmes rivages avec deux paires d'yeux différentes, et c'est cette double lecture que nous voulons apporter en classe.</p>
         <p>Nous sommes revenus avec des images plein les disques durs et une conviction : ce que nous avons vu se montre mieux qu'il ne se raconte. Quand un élève nous demande « vous l'avez vu en vrai ? », la réponse est oui, et nous avons la photo.</p>
-        <p style="margin-top:4px"><a class="btn" href="#voyage">Découvrir les escales du voyage ↓</a></p>
+        <p style="margin-top:4px"><a class="btn" href="#voyage">Découvrir le voyage ↓</a></p>
       </blockquote>
       <img src="img/voilier-dosados.jpg" alt="Mathieu Soulayrol et Alice Beaujoin, jumelles en main, assis dos à dos sur le pont d'un voilier en mer">
     </div>
@@ -698,32 +698,6 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:.82rem;border-top:1px sol
       <div><b>≈ 2 000</b><span>milles à la voile pour traverser l'Atlantique</span></div>
       <div><b>1 an</b><span>sur la route, à deux</span></div>
       <div><b>Méditerranée → Pacifique</b><span>des Caraïbes aux Galápagos et au Pérou</span></div>
-    </div>
-    <div class="escales-nav">
-      <p class="mono">Les escales</p>
-      <div><button class="chip" type="button" id="escPrev" aria-label="Escale précédente">←</button> <button class="chip" type="button" id="escNext" aria-label="Escale suivante">→</button></div>
-    </div>
-    <div class="escales" id="escales" tabindex="0" aria-label="Les escales du voyage, à faire défiler">
-      <article class="escale">
-        <img src="img/voilier.jpg" alt="Alice et Mathieu, jumelles en main, sur le pont d'un voilier en pleine mer" loading="lazy">
-        <div class="b"><p class="meta">L'Atlantique, à la voile</p><h3>Deux mille milles de grand bleu</h3><p>Des semaines au large, jumelles en main : oiseaux marins, dauphins, et la houle qui ne s'arrête jamais. Une houle que Mathieu sait mesurer et modéliser, et qu'il veut faire tenir sur une table de classe.</p><a href="#ateliers">Atelier 2 · Le mini canal à houle</a></div>
-      </article>
-      <article class="escale">
-        <img src="img/desirade.jpg" alt="Vue aérienne d'un village côtier protégé par un récif corallien" loading="lazy" style="object-position:50% 40%">
-        <div class="b"><p class="meta">Caraïbes · La Désirade, Guadeloupe</p><h3>Un village derrière son récif</h3><p>Vu du ciel, la démonstration est parfaite : la houle déferle sur le récif, loin des maisons. Tant que le corail est vivant, la côte est protégée.</p><a href="#ateliers">Atelier 2 · Le mini canal à houle</a></div>
-      </article>
-      <article class="escale">
-        <img src="img/rb2.jpg" alt="Requin-baleine de profil sous la surface" loading="lazy">
-        <div class="b"><p class="meta">Basse-Californie, Mexique</p><h3>À deux mètres d'un requin-baleine</h3><p>Le plus grand poisson du monde, en face, bouche ouverte. Ses taches sont uniques : on apprend à reconnaître chaque individu, comme le font les chercheurs. Le soir, bivouac et pélicans.</p><a href="#ateliers">Atelier 3 · À qui sont ces motifs ?</a></div>
-      </article>
-      <article class="escale">
-        <img src="img/marteaux.jpg" alt="Banc de requins-marteaux en pleine eau" loading="lazy">
-        <div class="b"><p class="meta">Galápagos, Équateur</p><h3>Au-dessus d'un banc de requins-marteaux</h3><p>Des dizaines de requins sous nos palmes, des iguanes qui broutent sous la mer, des frégates et des fous à pieds bleus. En Équateur, nous avons aussi prêté main-forte à des centres de protection, dont un centre pour primates.</p><a href="#ateliers">Atelier 1 · Les super-sens du requin</a></div>
-      </article>
-      <article class="escale">
-        <img src="img/fous.jpg" alt="Colonie de fous à pieds bleus sur une falaise" loading="lazy">
-        <div class="b"><p class="meta">Pérou</p><h3>Des falaises couvertes d'oiseaux</h3><p>Colonies de fous à pieds bleus, otaries sur les rochers : une côte où la mer est si riche qu'elle nourrit des milliers d'oiseaux. Chaque bec raconte comment il pêche.</p><a href="#ateliers">Atelier 5 · À chaque bec son métier</a></div>
-      </article>
     </div>
     <h3 style="font-size:1.3rem;color:var(--sand);margin:clamp(36px,6vh,56px) 0 16px">L'album</h3>
     <div class="strip">
@@ -959,15 +933,6 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:.82rem;border-top:1px sol
     g.addEventListener('click',function(){ show(g); });
     g.addEventListener('keydown',function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); show(g); } });
   });
-})();
-</script>
-<script>
-(function(){
-  var box=document.getElementById('escales'); if(!box) return;
-  function step(d){ var c=box.querySelector('.escale'); var w=c?c.getBoundingClientRect().width+18:300; box.scrollBy({left:d*w,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }
-  document.getElementById('escPrev').addEventListener('click',function(){step(-1);});
-  document.getElementById('escNext').addEventListener('click',function(){step(1);});
-  box.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){e.preventDefault();step(1);} if(e.key==='ArrowLeft'){e.preventDefault();step(-1);} });
 })();
 </script>
 </body>
