@@ -278,6 +278,28 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:.82rem;border-top:1px sol
 .who .b p{color:var(--mute);font-size:.98rem}
 .marks{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .marks li{font-size:.8rem;border:1px solid var(--line);border-radius:99px;padding:.3em .75em;color:var(--foam)}
+
+#van{will-change:transform}
+#deploy{transition:opacity .5s ease}
+#vansvg .spot{cursor:pointer}
+#vansvg .spot .halo{fill:rgba(255,125,92,.25);transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-out infinite}
+#vansvg .spot:hover .halo,#vansvg .spot:focus .halo,#vansvg .spot.on .halo{fill:rgba(236,220,192,.45);animation:none}
+#vansvg .spot:focus{outline:none}
+#vansvg .spot.on circle:nth-child(2){fill:#ecdcc0}
+@keyframes pulse{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.spotinfo{background:var(--plate);border:1px solid var(--line);border-radius:6px;padding:14px 16px;min-height:5.6em;display:grid;gap:6px}
+.spotinfo p{color:var(--foam);font-size:.97rem}
+.spotinfo b{color:var(--sand)}
+.spotlist{list-style:none;margin:0;padding:0;display:none}
+.spotlist li{color:var(--mute);font-size:.94rem;padding:4px 0}
+.spotlist b{color:var(--foam)}
+.status{margin:0 0 clamp(36px,6vh,64px);background:linear-gradient(135deg,rgba(255,125,92,.16),rgba(98,214,197,.10));border:1px solid var(--coral);border-radius:8px;padding:clamp(20px,3vw,34px);display:grid;gap:12px}
+.status h3{font-size:clamp(1.4rem,2.6vw,1.9rem);color:var(--sand)}
+.status p{max-width:68ch;color:var(--foam)}
+.status ul{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.status li{border:1px solid var(--line);border-radius:99px;padding:.35em .9em;font-size:.9rem;color:var(--foam);background:rgba(3,19,27,.5)}
+@media (prefers-reduced-motion:reduce){#vansvg .spot .halo{animation:none}}
+@media (hover:none){.spotlist{display:block}}
 @media (max-width:900px){.intro,.story,.duo{grid-template-columns:minmax(0,1fr)}.doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.doors{grid-template-columns:minmax(0,1fr)}.nav .cta-mini{display:none}}
 </style>
@@ -331,7 +353,7 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:.82rem;border-top:1px sol
 
 <section id="projet">
   <div class="wrap intro">
-    <p>Nous sommes Alice, biologiste marine, et Mathieu, océanographe. Nous venons dans les écoles avec un laboratoire mobile et douze ateliers où les enfants manipulent, mesurent et se trompent avant de comprendre. Pas d'exposé sur la protection des océans : des énigmes, de vraies données, et l'envie de savoir comment tout ça fonctionne.</p>
+    <p>Nous sommes Alice, biologiste marine, et Mathieu, océanographe. Nous voulons venir dans les écoles avec un laboratoire mobile et douze ateliers où les enfants manipulent, mesurent et se trompent avant de comprendre. Pas d'exposé sur la protection des océans : des énigmes, de vraies données, et l'envie de savoir comment tout ça fonctionne.</p>
     <div class="stats">
       <div><b>12</b><span>ateliers, chacun construit autour d'une question</span></div>
       <div><b>6-16</b><span>ans, de la primaire au collège</span></div>
@@ -526,35 +548,46 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:.82rem;border-top:1px sol
     </ul>
 
     <div class="van" style="margin-top:clamp(44px,7vh,80px)">
-      <svg viewBox="0 0 640 330" role="img" aria-label="Schéma du van-labo vu de côté, porte latérale ouverte et auvent déployé">
+      <svg id="vansvg" viewBox="0 0 640 330" role="img" aria-label="Schéma du van-labo vu de côté : il arrive, se gare et déploie son auvent. Six points numérotés détaillent le matériel." style="overflow:hidden">
         <rect x="0" y="282" width="640" height="2" fill="#62d6c5" opacity=".4"/>
-        <path d="M70 110 L430 110 L430 270 L70 270 Z" fill="#0d3644" stroke="#62d6c5" stroke-width="1.5"/>
-        <path d="M430 132 L500 132 L548 192 L560 196 L560 270 L430 270 Z" fill="#0d3644" stroke="#62d6c5" stroke-width="1.5"/>
-        <path d="M444 144 L494 144 L530 190 L444 190 Z" fill="#17475a"/>
-        <circle cx="150" cy="274" r="27" fill="#03131b" stroke="#62d6c5" stroke-width="1.5"/><circle cx="150" cy="274" r="9" fill="#17475a"/>
-        <circle cx="486" cy="274" r="27" fill="#03131b" stroke="#62d6c5" stroke-width="1.5"/><circle cx="486" cy="274" r="9" fill="#17475a"/>
-        <path d="M70 110 L20 60 L330 60 L380 110" fill="rgba(255,125,92,.18)" stroke="#ff7d5c" stroke-width="1.5"/>
-        <path d="M22 62 L22 280 M110 62 L110 110" stroke="#ff7d5c" stroke-width="1.5"/>
-        <rect x="200" y="122" width="170" height="136" fill="#06202a" stroke="#62d6c5" stroke-width="1"/>
-        <rect x="212" y="134" width="64" height="40" fill="#17475a"/><rect x="286" y="134" width="72" height="18" fill="#17475a"/><rect x="286" y="158" width="72" height="18" fill="#17475a"/>
-        <rect x="212" y="186" width="146" height="14" fill="#62d6c5" opacity=".5"/>
-        <rect x="212" y="208" width="44" height="42" fill="#17475a"/><rect x="262" y="208" width="44" height="42" fill="#17475a"/><rect x="312" y="208" width="46" height="42" fill="#17475a"/>
-        <path d="M88 150 C104 136 130 132 150 134 L160 122 L166 136 C176 138 184 142 190 146 L186 152 C170 160 120 162 88 150 Z" fill="#62d6c5" opacity=".85"/>
-        <text x="100" y="186" font-size="12" fill="#ecdcc0">SEANATURA</text>
-        <rect x="34" y="232" width="150" height="14" fill="#62d6c5" opacity=".35" stroke="#62d6c5"/>
-        <path d="M44 246 L44 280 M174 246 L174 280" stroke="#62d6c5" stroke-width="1.5"/>
-        <g font-size="12" fill="#03131b" text-anchor="middle">
-          <circle cx="200" cy="60" r="12" fill="#ff7d5c"/><text x="200" y="64">1</text>
-          <circle cx="244" cy="154" r="12" fill="#ff7d5c"/><text x="244" y="158">2</text>
-          <circle cx="285" cy="193" r="12" fill="#ff7d5c"/><text x="285" y="197">3</text>
-          <circle cx="110" cy="239" r="12" fill="#ff7d5c"/><text x="110" y="243">4</text>
-          <circle cx="335" cy="229" r="12" fill="#ff7d5c"/><text x="335" y="233">5</text>
-          <circle cx="138" cy="118" r="12" fill="#ff7d5c"/><text x="138" y="122">6</text>
+        <g id="van">
+          <path d="M70 110 L430 110 L430 270 L70 270 Z" fill="#0d3644" stroke="#62d6c5" stroke-width="1.5"/>
+          <path d="M430 132 L500 132 L548 192 L560 196 L560 270 L430 270 Z" fill="#0d3644" stroke="#62d6c5" stroke-width="1.5"/>
+          <path d="M444 144 L494 144 L530 190 L444 190 Z" fill="#17475a"/>
+          <g class="wheel" data-cx="150"><circle cx="150" cy="274" r="27" fill="#03131b" stroke="#62d6c5" stroke-width="1.5"/><path d="M132 274 H168 M150 256 V292" stroke="#2a6070" stroke-width="3"/><circle cx="150" cy="274" r="9" fill="#17475a"/></g>
+          <g class="wheel" data-cx="486"><circle cx="486" cy="274" r="27" fill="#03131b" stroke="#62d6c5" stroke-width="1.5"/><path d="M468 274 H504 M486 256 V292" stroke="#2a6070" stroke-width="3"/><circle cx="486" cy="274" r="9" fill="#17475a"/></g>
+          <path d="M88 150 C104 136 130 132 150 134 L160 122 L166 136 C176 138 184 142 190 146 L186 152 C170 160 120 162 88 150 Z" fill="#62d6c5" opacity=".85"/>
+          <text x="100" y="186" font-size="12" fill="#ecdcc0">SEANATURA</text>
+          <g id="deploy">
+            <path d="M70 110 L20 60 L330 60 L380 110" fill="rgba(255,125,92,.18)" stroke="#ff7d5c" stroke-width="1.5"/>
+            <path d="M22 62 L22 280 M110 62 L110 110" stroke="#ff7d5c" stroke-width="1.5"/>
+            <rect x="200" y="122" width="170" height="136" fill="#06202a" stroke="#62d6c5" stroke-width="1"/>
+            <rect x="212" y="134" width="64" height="40" fill="#17475a"/><rect x="286" y="134" width="72" height="18" fill="#17475a"/><rect x="286" y="158" width="72" height="18" fill="#17475a"/>
+            <rect x="212" y="186" width="146" height="14" fill="#62d6c5" opacity=".5"/>
+            <rect x="212" y="208" width="44" height="42" fill="#17475a"/><rect x="262" y="208" width="44" height="42" fill="#17475a"/><rect x="312" y="208" width="46" height="42" fill="#17475a"/>
+            <rect x="34" y="232" width="150" height="14" fill="#62d6c5" opacity=".35" stroke="#62d6c5"/>
+            <path d="M44 246 L44 280 M174 246 L174 280" stroke="#62d6c5" stroke-width="1.5"/>
+            <g class="spot" data-i="1" tabindex="0" role="button" aria-label="Auvent et tapis de sol"><circle class="halo" cx="200" cy="60" r="18"/><circle cx="200" cy="60" r="12" fill="#ff7d5c"/><text x="200" y="64" font-size="12" fill="#03131b" text-anchor="middle">1</text></g>
+<g class="spot" data-i="2" tabindex="0" role="button" aria-label="Écran et loupes binoculaires"><circle class="halo" cx="244" cy="154" r="18"/><circle cx="244" cy="154" r="12" fill="#ff7d5c"/><text x="244" y="158" font-size="12" fill="#03131b" text-anchor="middle">2</text></g>
+<g class="spot" data-i="3" tabindex="0" role="button" aria-label="Paillasse humide"><circle class="halo" cx="285" cy="193" r="18"/><circle cx="285" cy="193" r="12" fill="#ff7d5c"/><text x="285" y="197" font-size="12" fill="#03131b" text-anchor="middle">3</text></g>
+<g class="spot" data-i="4" tabindex="0" role="button" aria-label="Canal à houle sur tréteaux"><circle class="halo" cx="110" cy="239" r="18"/><circle cx="110" cy="239" r="12" fill="#ff7d5c"/><text x="110" y="243" font-size="12" fill="#03131b" text-anchor="middle">4</text></g>
+<g class="spot" data-i="5" tabindex="0" role="button" aria-label="Caisses d'ateliers"><circle class="halo" cx="335" cy="229" r="18"/><circle cx="335" cy="229" r="12" fill="#ff7d5c"/><text x="335" y="233" font-size="12" fill="#03131b" text-anchor="middle">5</text></g>
+<g class="spot" data-i="6" tabindex="0" role="button" aria-label="La tête de requin"><circle class="halo" cx="138" cy="118" r="18"/><circle cx="138" cy="118" r="12" fill="#ff7d5c"/><text x="138" y="122" font-size="12" fill="#03131b" text-anchor="middle">6</text></g>
+          </g>
         </g>
       </svg>
       <div class="stack">
         <h3 style="font-size:1.6rem;color:var(--sand)">Le labo se gare dans la cour</h3>
-        <p class="txt">Un van aménagé transporte tout : l'auvent, les loupes binoculaires reliées à un écran, le canal à houle, une caisse par atelier. Il se déploie en vingt minutes. Aucune salle à réserver, aucun car à louer, et la tête de requin sur le flanc fait déjà la moitié du travail.</p>
+        <p class="txt">Un van aménagé transporte tout et se déploie en vingt minutes. Aucune salle à réserver, aucun car à louer, et la tête de requin sur le flanc fait déjà la moitié du travail.</p>
+        <div class="spotinfo" id="spotinfo" aria-live="polite"><span class="mono">À bord</span><p id="spottext">Survolez ou touchez les points du van pour voir ce qu'il transporte.</p></div>
+        <ol class="spotlist" id="spotlist">
+<li data-i="1"><b>Auvent et tapis de sol.</b> Une classe dehors par tous les temps, quatre îlots de travail en rotation.</li>
+<li data-i="2"><b>Écran et loupes binoculaires.</b> Le plancton projeté en grand, nos images sous-marines, les spectrogrammes.</li>
+<li data-i="3"><b>Paillasse humide.</b> Bacs, aquarium à courants, colonne d'eau pour la course de plancton.</li>
+<li data-i="4"><b>Canal à houle sur tréteaux.</b> Il sort du coffre arrière et se monte devant le van.</li>
+<li data-i="5"><b>Caisses d'ateliers.</b> Une caisse par atelier, numérotée : aimants du requin, becs, jeu de pêche, matériel de plongée.</li>
+<li data-i="6"><b>La tête de requin.</b> Imprimée en 3D et fixée sur le flanc du van, elle sert de tableau aimanté et de signal de ralliement.</li>
+        </ol>
         <p class="txt"><strong>L'imprimante vient aussi.</strong> Presque toutes nos maquettes sortent de notre imprimante 3D. En classe, elle imprime une dent de requin pendant la séance. Au collège, Mathieu montre toute la chaîne : photographier un objet, en tirer un modèle 3D, l'imprimer. C'est la même technique qui sert à cartographier les récifs.</p>
       </div>
     </div>
@@ -659,6 +692,15 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:.82rem;border-top:1px sol
 </section>
 
 <section id="contact">
+  <div class="wrap">
+    <div class="status">
+      <span class="mono">Où en est SEANATURA</span>
+      <h3>Pour l'instant, c'est une idée. Une idée prête à partir.</h3>
+      <p>SEANATURA n'existe pas encore officiellement : l'association n'est pas encore créée. Les ateliers sont imaginés, les premières maquettes dessinées, le van et le voilier partenaire nous attendent. Il manque l'essentiel pour se lancer : des financements.</p>
+      <p>Nous cherchons des financeurs, des partenaires et des écoles prêtes à accueillir les premières séances pilotes. Si ce projet vous parle, c'est maintenant qu'il a besoin de vous.</p>
+      <ul><li>Association en cours de création</li><li>Recherche de financements</li><li>Écoles pilotes bienvenues</li></ul>
+    </div>
+  </div>
   <div class="wrap contact">
     <h2>Vous avez une classe, une idée, une question ?</h2>
     <div>
@@ -674,7 +716,7 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:.82rem;border-top:1px sol
 
 </main>
 
-<footer><div class="wrap"><p style="margin-bottom:8px">SEANATURA, association en cours de création. Nous intervenons autour du Léman et de Marseille. Sorties en mer en partenariat avec <a href="https://www.oceankidsco.org/">Ocean Kids &amp; Co</a>, à bord du <a href="https://www.voilierantarctic.com/">voilier Antarctic</a>.</p>© Matali, Alice Beaujoin et Mathieu Soulayrol, tous droits réservés. Photographies : Alice Beaujoin et Mathieu Soulayrol, sauf photos de médiation (Seaquarium Institut Marin). Aucun visage d'élève n'est publié sans l'accord écrit des parents. Les trois démonstrations sont des illustrations simplifiées des ateliers, pas des modèles scientifiques.</div></footer>
+<footer><div class="wrap"><p style="margin-bottom:8px">SEANATURA est un projet d'association, en cours de création. Nous intervenons autour du Léman et de Marseille. Sorties en mer en partenariat avec <a href="https://www.oceankidsco.org/">Ocean Kids &amp; Co</a>, à bord du <a href="https://www.voilierantarctic.com/">voilier Antarctic</a>.</p>© Matali, Alice Beaujoin et Mathieu Soulayrol, tous droits réservés. Photographies : Alice Beaujoin et Mathieu Soulayrol, sauf photos de médiation (Seaquarium Institut Marin). Aucun visage d'élève n'est publié sans l'accord écrit des parents. Les trois démonstrations sont des illustrations simplifiées des ateliers, pas des modèles scientifiques.</div></footer>
 
 <script>
 (function(){
@@ -821,6 +863,40 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:.82rem;border-top:1px sol
     var b=e.target.closest('.chip'); if(!b) return; var f=b.dataset.f;
     box.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed',c===b?'true':'false');});
     document.querySelectorAll('#cards .card').forEach(function(c){c.hidden=!(f==='all'||c.dataset.t===f);});
+  });
+})();
+</script>
+<script>
+(function(){
+  var svg=document.getElementById('vansvg'); if(!svg) return;
+  var van=document.getElementById('van'), dep=document.getElementById('deploy');
+  var wheels=svg.querySelectorAll('.wheel'), info=document.getElementById('spottext');
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches, START=-640, parked=false;
+  var items={};
+  document.querySelectorAll('#spotlist li').forEach(function(li){ items[li.dataset.i]=li.innerHTML; });
+  function place(x){
+    van.setAttribute('transform','translate('+x+' 0)');
+    var a=(x/27)*180/Math.PI;
+    wheels.forEach(function(w){ var cx=+w.dataset.cx; w.querySelector('path').setAttribute('transform','rotate('+a+' '+cx+' 274)'); });
+    parked = x>-2;
+    dep.style.opacity = parked?1:0; dep.style.pointerEvents = parked?'auto':'none';
+  }
+  function onScroll(){
+    var r=svg.getBoundingClientRect(), vh=innerHeight;
+    var p=(vh-r.top)/(vh*0.75); p=Math.max(0,Math.min(1,p));
+    var e=1-Math.pow(1-p,3);
+    place(START*(1-e));
+  }
+  if(still){ place(0); } else { addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll); onScroll(); }
+  function show(g){
+    svg.querySelectorAll('.spot').forEach(function(x){ x.classList.toggle('on',x===g); });
+    info.innerHTML=items[g.dataset.i];
+  }
+  svg.querySelectorAll('.spot').forEach(function(g){
+    g.addEventListener('mouseenter',function(){ show(g); });
+    g.addEventListener('focus',function(){ show(g); });
+    g.addEventListener('click',function(){ show(g); });
+    g.addEventListener('keydown',function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); show(g); } });
   });
 })();
 </script>
